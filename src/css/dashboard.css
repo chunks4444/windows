@@ -484,7 +484,8 @@ body {
     font-size: var(--fs-14);
     font-family: inherit;
     color: var(--text);
-    background: var(--bg);
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='%23888'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E") no-repeat 12px center;
+    padding-left: 36px;
     width: 220px;
     max-width: 100%;
 }
@@ -790,6 +791,10 @@ body {
     font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: border-color .15s, color .15s;
 }
 .db-proj-add:hover { border-color: var(--accent); color: var(--accent); }
-.db-proj-actions { display: flex; gap: 6px; }
-.db-proj-actions button { border: none; background: none; font-size: var(--fs-12); color: var(--text); opacity: .7; cursor: pointer; padding: 4px 8px; }
-.db-proj-actions button:hover { opacity: 1; color: var(--accent); }
+.db-proj-actions { display: flex; gap: 8px; }
+.db-proj-actions button {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+    border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg);
+    font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: border-color .15s, color .15s;
+}
+.db-proj-actions button:hover { border-color: var(--accent); color: var(--accent); }
