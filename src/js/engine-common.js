@@ -1149,6 +1149,8 @@
         });
         const pp = document.getElementById('chkPungpan');
         if (pp) o.chkPungpan = pp.checked ? '1' : '0';
+        const nameEl = document.getElementById('drawingName');
+        if (nameEl) o.drawingName = nameEl.value;
         try { sessionStorage.setItem(KEEP_DOOR_KEY, JSON.stringify(o)); } catch {}
     }
     function restoreStashedDoorSettings() {
@@ -1166,6 +1168,8 @@
             const numEl = numId ? document.getElementById(numId) : null;
             if (numEl) numEl.value = o[id];
         });
+        const nameEl = document.getElementById('drawingName');
+        if (nameEl && o.drawingName && !new URLSearchParams(location.search).get('drawing_id')) nameEl.value = o.drawingName;
         const pp = document.getElementById('chkPungpan');
         if (pp && o.chkPungpan !== undefined) {
             pp.checked = o.chkPungpan === '1';
