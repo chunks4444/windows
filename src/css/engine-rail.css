@@ -598,3 +598,9 @@ body.pm-generator.pm-light .pm-nav-prompt-btn { background: #1F2328; color: #FFF
 .rail-pane .engine-switch { margin-top: 10px; }
 .rail-pane #mineEngineFilter { margin-bottom: 8px; }
 .thumb-card .thumb-eng { font-size: 10px; color: #6B7280; margin-top: -3px; }
+
+.thumb-card .thumb-proj-pick {
+    position: absolute; top: 36px; right: 6px; z-index: 3; max-width: calc(100% - 12px);
+    font-size: 12px; font-family: inherit; padding: 4px 6px; border: 1px solid #D5D8DD; border-radius: 6px; background: #fff; color: #111;
+}
+.cs-wrap:has(+ #mineEngineFilter), .cs-wrap:has(+ #mineProjectFilter) { margin-bottom: 8px; }

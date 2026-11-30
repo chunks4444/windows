@@ -76,6 +76,8 @@ return [
     '분류 없음'                   => 'No category',
     '프로젝트 없음'               => 'No project',
     '프로젝트'                    => 'Project',
+    '모든 프로젝트'               => 'All projects',
+    '프로젝트 지정'               => 'Move to project',
     '모든 도면'                   => 'All drawings',
     '새 프로젝트'                 => 'New project',
     '도면을 묶어 둘 프로젝트 이름을 입력하세요.' => 'Enter a name for the project that will group your drawings.',

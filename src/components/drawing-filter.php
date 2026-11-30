@@ -11,3 +11,4 @@ if (empty($navStudioItems)) return;
     <option value="<?= htmlspecialchars($navKey) ?>" data-href="<?= htmlspecialchars(lang_href('/src/engine/' . $navKey . '/' . $navKey . '.php')) ?>"><?= htmlspecialchars(term($navItem['title'])) ?></option>
     <?php endforeach; ?>
 </select>
+<select id="mineProjectFilter" class="sb-select" hidden></select>

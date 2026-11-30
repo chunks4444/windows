@@ -330,6 +330,8 @@
         }
 
         const mineFilter = document.getElementById('mineEngineFilter');
+        const projectFilter = document.getElementById('mineProjectFilter');
+        let projects = [];
         const mineMore = document.createElement('button');
         mineMore.type = 'button';
         mineMore.className = 'hbtn pane-more';
@@ -339,6 +341,53 @@
         let minePage = 1;
         const engineLabel = t => mineFilter?.querySelector(`option[value="${t}"]`)?.textContent || t;
         const engineHref = t => mineFilter?.querySelector(`option[value="${t}"]`)?.dataset.href || '';
+
+        const projectWrap = () => (projectFilter?.previousElementSibling?.classList.contains('cs-wrap') ? projectFilter.previousElementSibling : projectFilter);
+
+        async function loadProjects() {
+            if (!projectFilter || !token()) return;
+            try {
+                const res = await fetch('/src/api/drawings/projects.php', { headers: authHeaders() });
+                const data = await res.json();
+                if (!res.ok) return;
+                projects = data.projects || [];
+                const total = projects.reduce((s, p) => s + p.drawing_count, 0) + (data.unassigned || 0);
+                const keep = projectFilter.value;
+                const opts = [`<option value="">${esc(_t('모든 프로젝트'))} (${total})</option>`]
+                    .concat(projects.map(p => `<option value="${p.id}">${esc(p.name)} (${p.drawing_count})</option>`));
+                if (projects.length && data.unassigned) opts.push(`<option value="none">${esc(_t('프로젝트 없음'))} (${data.unassigned})</option>`);
+                projectFilter.innerHTML = opts.join('');
+                projectFilter.value = [...projectFilter.options].some(o => o.value === keep) ? keep : '';
+                const w = projectWrap();
+                if (w) w.style.display = projects.length ? '' : 'none';
+            } catch {}
+        }
+
+        function pickProject(d, anchor) {
+            const sel = document.createElement('select');
+            sel.className = 'thumb-proj-pick';
+            sel.innerHTML = `<option value="">${esc(_t('프로젝트 없음'))}</option>` + projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+            sel.value = d.project_id ? String(d.project_id) : '';
+            const done = () => { sel.removeEventListener('blur', done); sel.remove(); };
+            sel.addEventListener('click', e => e.stopPropagation());
+            sel.addEventListener('blur', done);
+            sel.addEventListener('change', async () => {
+                const value = sel.value;
+                done();
+                try {
+                    const res = await fetch('/src/api/drawings/set_project.php', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                        body: JSON.stringify({ drawing_id: d.id, project_id: value ? parseInt(value, 10) : null }),
+                    });
+                    if (!res.ok) { const j = await res.json().catch(() => ({})); pmAlert(j.error || _t('오류가 발생했습니다.'), { type: 'danger' }); return; }
+                } catch { return; }
+                await loadProjects();
+                refreshList();
+            });
+            anchor.appendChild(sel);
+            sel.focus();
+            try { sel.showPicker(); } catch {}
+        }
 
         function openOtherEngine(d) {
             const href = engineHref(d.type);
@@ -370,9 +419,10 @@
                 if (!grid.children.length) grid.innerHTML = emptyMsg(_t('불러오는 중…'));
             }
             const type = mineFilter?.value || '';
+            const project = projectFilter?.value || '';
             let data = null;
             try {
-                const res = await fetch('/src/api/drawings/dashboard.php?page=' + minePage + (type ? '&type=' + encodeURIComponent(type) : ''), { headers: authHeaders() });
+                const res = await fetch('/src/api/drawings/dashboard.php?page=' + minePage + (type ? '&type=' + encodeURIComponent(type) : '') + (project ? '&project=' + encodeURIComponent(project) : ''), { headers: authHeaders() });
                 data = await res.json();
             } catch {}
             const drawings = data?.drawings || [];
@@ -395,7 +445,7 @@
                     + `<span class="thumb-name">${d.locked_at ? '<i class="bi bi-lock-fill"></i> ' : ''}${esc(d.title)}</span>`
                     + `<span class="thumb-eng">${esc(engineLabel(d.type))}</span>`
                     + `<span class="thumb-date">${esc(fmtDate(new Date(d.updated_at).getTime()))}</span>`
-                    + (mine ? `<div class="tile-acts"><button type="button" class="tile-act thumb-ren" title="${esc(_t('이름 변경'))}"><i class="bi bi-pencil"></i></button>`
+                    + (mine ? `<div class="tile-acts">` + (projects.length ? `<button type="button" class="tile-act thumb-proj" title="${esc(_t('프로젝트 지정'))}"><i class="bi bi-folder2"></i></button>` : '') + `<button type="button" class="tile-act thumb-ren" title="${esc(_t('이름 변경'))}"><i class="bi bi-pencil"></i></button>`
                     + `<button type="button" class="tile-act tile-act-del thumb-del" title="${esc(_t('삭제'))}"><i class="bi bi-trash3"></i></button></div>` : '');
                 card.addEventListener('click', async e => {
                     if (!mine) { openOtherEngine(d); return; }
@@ -406,6 +456,10 @@
                     card.classList.add('active');
                 });
                 if (mine) {
+                    card.querySelector('.thumb-proj')?.addEventListener('click', e => {
+                        e.stopPropagation();
+                        pickProject(d, card);
+                    });
                     card.querySelector('.thumb-ren').addEventListener('click', e => {
                         e.stopPropagation();
                         if (d.locked_at) { pmAlert(_t('이 도면은 견적요청 중이라 이름을 바꿀 수 없습니다.'), { type: 'danger' }); return; }
@@ -438,9 +492,10 @@
         }
 
         mineFilter?.addEventListener('change', () => refreshList());
+        projectFilter?.addEventListener('change', () => refreshList());
         mineMore.addEventListener('click', () => { minePage++; refreshList(true); });
 
-        loaders.file = () => { renderVerDate(); refreshList(); };
+        loaders.file = () => { renderVerDate(); loadProjects().then(refreshList); };
         document.addEventListener('pmok:drawing-renamed', refreshList);
         // 버전 전환 때마다 엔진이 renderVerList()로 #verList를 다시 그리므로, 그걸 신호로 버전 날짜만 갱신한다.
         // 예전엔 여기서 refreshList()(목록 전체 다시 불러오기)도 같이 돌렸는데, 도면 열기도 #verList를
