@@ -976,16 +976,16 @@ function renderProjectBar() {
     const opt = (key, label, count) =>
         `<option value="${key}"${drawingsProject === key ? ' selected' : ''}>${escHtml(label)} (${count})</option>`;
     bar.innerHTML =
+        (current ? `<div class="db-proj-actions">
+            <button type="button" onclick="renameProject(${current.id})"><i class="bi bi-pencil"></i> ${_t('이름 변경')}</button>
+            <button type="button" onclick="deleteProject(${current.id})"><i class="bi bi-trash"></i> ${_t('프로젝트 삭제')}</button>
+        </div>` : '') +
         `<select class="db-proj-select" onchange="selectProject(this.value)" aria-label="${escAttr(_t('프로젝트'))}">` +
             opt('', _t('모든 도면'), total) +
             _projects.map(p => opt(String(p.id), p.name, p.drawing_count)).join('') +
             (_projects.length && _unassigned ? opt('none', _t('프로젝트 없음'), _unassigned) : '') +
         `</select>` +
-        `<button type="button" class="db-proj-add" onclick="createProject()"><i class="bi bi-plus-lg"></i> ${_t('새 프로젝트')}</button>` +
-        (current ? `<div class="db-proj-actions">
-            <button type="button" onclick="renameProject(${current.id})"><i class="bi bi-pencil"></i> ${_t('이름 변경')}</button>
-            <button type="button" onclick="deleteProject(${current.id})"><i class="bi bi-trash"></i> ${_t('프로젝트 삭제')}</button>
-        </div>` : '');
+        `<button type="button" class="db-proj-add" onclick="createProject()"><i class="bi bi-plus-lg"></i> ${_t('새 프로젝트')}</button>`;
     bar.style.display = currentTab === 'drawings' ? '' : 'none';
 }
 
