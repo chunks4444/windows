@@ -778,16 +778,17 @@ body {
 
 .db-proj-bar { display: flex; align-items: center; flex: 1 1 0; min-width: 0; flex-wrap: wrap; gap: 8px 12px; }
 @media (max-width: 900px) { .db-proj-bar { flex-basis: 100%; order: 3; } }
-.db-proj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.db-proj-chip, .db-proj-add {
-    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
-    border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
-    font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+.db-proj-select {
+    height: 36px; max-width: 240px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-sm);
+    background: var(--bg); font-family: inherit; font-size: var(--fs-14); font-weight: 600; color: var(--text); cursor: pointer;
 }
-.db-proj-chip:hover, .db-proj-add:hover { border-color: var(--accent); color: var(--accent); }
-.db-proj-chip.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.db-proj-count { font-size: var(--fs-12); font-weight: 500; opacity: .7; }
-.db-proj-add { border-style: dashed; }
+.db-proj-select:focus { outline: none; border-color: var(--accent); }
+.db-proj-add {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+    border: 1px dashed var(--border); border-radius: var(--r-sm); background: var(--bg);
+    font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: border-color .15s, color .15s;
+}
+.db-proj-add:hover { border-color: var(--accent); color: var(--accent); }
 .db-proj-actions { display: flex; gap: 6px; }
 .db-proj-actions button { border: none; background: none; font-size: var(--fs-12); color: var(--text); opacity: .7; cursor: pointer; padding: 4px 8px; }
 .db-proj-actions button:hover { opacity: 1; color: var(--accent); }

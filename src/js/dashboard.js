@@ -972,16 +972,16 @@ function renderProjectBar() {
     const bar = document.getElementById('dbProjectBar');
     if (!bar) return;
     const total = _projects.reduce((n, p) => n + p.drawing_count, 0) + _unassigned;
-    const chip = (key, label, count) =>
-        `<button type="button" class="db-proj-chip${drawingsProject === key ? ' active' : ''}" onclick="selectProject('${key}')">${escHtml(label)}<span class="db-proj-count">${count}</span></button>`;
     const current = _projects.find(p => String(p.id) === drawingsProject);
+    const opt = (key, label, count) =>
+        `<option value="${key}"${drawingsProject === key ? ' selected' : ''}>${escHtml(label)} (${count})</option>`;
     bar.innerHTML =
-        `<div class="db-proj-chips">` +
-            chip('', _t('모든 도면'), total) +
-            _projects.map(p => chip(String(p.id), p.name, p.drawing_count)).join('') +
-            (_projects.length && _unassigned ? chip('none', _t('프로젝트 없음'), _unassigned) : '') +
-            `<button type="button" class="db-proj-add" onclick="createProject()"><i class="bi bi-plus-lg"></i> ${_t('새 프로젝트')}</button>` +
-        `</div>` +
+        `<select class="db-proj-select" onchange="selectProject(this.value)" aria-label="${escAttr(_t('프로젝트'))}">` +
+            opt('', _t('모든 도면'), total) +
+            _projects.map(p => opt(String(p.id), p.name, p.drawing_count)).join('') +
+            (_projects.length && _unassigned ? opt('none', _t('프로젝트 없음'), _unassigned) : '') +
+        `</select>` +
+        `<button type="button" class="db-proj-add" onclick="createProject()"><i class="bi bi-plus-lg"></i> ${_t('새 프로젝트')}</button>` +
         (current ? `<div class="db-proj-actions">
             <button type="button" onclick="renameProject(${current.id})"><i class="bi bi-pencil"></i> ${_t('이름 변경')}</button>
             <button type="button" onclick="deleteProject(${current.id})"><i class="bi bi-trash"></i> ${_t('프로젝트 삭제')}</button>

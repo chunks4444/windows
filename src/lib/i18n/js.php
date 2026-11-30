@@ -75,6 +75,7 @@ return [
     '워크그룹 평목에서 설계한 문살 도면을 확인해보세요.' => 'Check out this lattice drawing designed at Workgroup Pyeongmok.',
     '분류 없음'                   => 'No category',
     '프로젝트 없음'               => 'No project',
+    '프로젝트'                    => 'Project',
     '모든 도면'                   => 'All drawings',
     '새 프로젝트'                 => 'New project',
     '도면을 묶어 둘 프로젝트 이름을 입력하세요.' => 'Enter a name for the project that will group your drawings.',
