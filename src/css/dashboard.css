@@ -776,7 +776,8 @@ body {
 .field-hint { display: block; font-size: 10px; color: var(--text); margin-top: 1px; }
 .field-input { flex: 0 0 90px; }
 
-.db-proj-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin: -12px 0 24px; }
+.db-proj-bar { display: flex; align-items: center; flex: 1 1 0; min-width: 0; flex-wrap: wrap; gap: 8px 12px; }
+@media (max-width: 900px) { .db-proj-bar { flex-basis: 100%; order: 3; } }
 .db-proj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .db-proj-chip, .db-proj-add {
     display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
