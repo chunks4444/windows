@@ -43,6 +43,7 @@ require_once __DIR__ . '/../lib/i18n.php';
         </div>
         <input type="text" id="dbDrawingsSearch" class="db-search-input" placeholder="<?= htmlspecialchars(t('db_search_ph')) ?>" oninput="onDrawingsSearch(this.value)">
     </div>
+    <div id="dbProjectBar" class="db-proj-bar" style="display:none;"></div>
     <div id="dbContent"></div>
     <div id="dbBoardsContent" style="display:none;"></div>
     <div id="dbRendersContent" style="display:none;"></div>

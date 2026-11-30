@@ -159,6 +159,13 @@ function renderCard(d) {
                         </select>
                     </div>
                     <div class="db-card-meta-row">
+                        <i class="bi bi-folder2"></i>
+                        <select class="db-cat-select" onclick="event.stopPropagation()" onchange="updateProject(event,${d.id})">
+                            <option value="">${_t('프로젝트 없음')}</option>
+                            ${_projects.map(p => `<option value="${p.id}"${d.project_id == p.id ? ' selected' : ''}>${escHtml(p.name)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="db-card-meta-row">
                         <i class="bi bi-layers"></i>
                         <span>ver <strong>${d.version_count || 0}</strong></span>
                     </div>
@@ -472,6 +479,8 @@ function switchTab(tab) {
     document.getElementById('dbOrdersContent').style.display  = tab === 'orders'   ? '' : 'none';
     const searchInput = document.getElementById('dbDrawingsSearch');
     if (searchInput) searchInput.style.display = tab === 'drawings' ? '' : 'none';
+    const projectBar = document.getElementById('dbProjectBar');
+    if (projectBar) projectBar.style.display = tab === 'drawings' ? '' : 'none';
     if (tab === 'boards')  loadBoards();
     if (tab === 'renders') loadRenders();
     if (tab === 'orders')  loadOrders();
@@ -486,11 +495,15 @@ let drawingsHasMore     = true;
 let drawingsLoading     = false;
 let drawingsObserver    = null;
 let drawingsQuery       = '';
+let drawingsProject     = '';
+let _projects           = [];
+let _unassigned         = 0;
 let drawingsSearchTimer = null;
 
 function drawingsUrl(page) {
     const params = new URLSearchParams({ page });
     if (drawingsQuery) params.set('q', drawingsQuery);
+    if (drawingsProject) params.set('project', drawingsProject);
     return `/src/api/drawings/dashboard.php?${params}`;
 }
 
@@ -562,6 +575,7 @@ async function loadDashboard() {
     }
 
     document.getElementById('dbPage').style.display = '';
+    await loadProjects();
     await loadDrawingsList();
 }
 
@@ -940,3 +954,100 @@ function cancelOrder(id) {
 document.getElementById('dbOrderModal')?.addEventListener('click', e => {
     if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
 });
+
+/* ── 프로젝트 ─────────────────────────── */
+async function loadProjects() {
+    try {
+        const res  = await fetch('/src/api/drawings/projects.php', { headers: _headers() });
+        const data = await res.json();
+        if (!res.ok) return;
+        _projects   = data.projects || [];
+        _unassigned = data.unassigned || 0;
+        if (drawingsProject && drawingsProject !== 'none' && !_projects.some(p => String(p.id) === drawingsProject)) drawingsProject = '';
+    } catch {}
+    renderProjectBar();
+}
+
+function renderProjectBar() {
+    const bar = document.getElementById('dbProjectBar');
+    if (!bar) return;
+    const total = _projects.reduce((n, p) => n + p.drawing_count, 0) + _unassigned;
+    const chip = (key, label, count) =>
+        `<button type="button" class="db-proj-chip${drawingsProject === key ? ' active' : ''}" onclick="selectProject('${key}')">${escHtml(label)}<span class="db-proj-count">${count}</span></button>`;
+    const current = _projects.find(p => String(p.id) === drawingsProject);
+    bar.innerHTML =
+        `<div class="db-proj-chips">` +
+            chip('', _t('모든 도면'), total) +
+            _projects.map(p => chip(String(p.id), p.name, p.drawing_count)).join('') +
+            (_projects.length && _unassigned ? chip('none', _t('프로젝트 없음'), _unassigned) : '') +
+            `<button type="button" class="db-proj-add" onclick="createProject()"><i class="bi bi-plus-lg"></i> ${_t('새 프로젝트')}</button>` +
+        `</div>` +
+        (current ? `<div class="db-proj-actions">
+            <button type="button" onclick="renameProject(${current.id})"><i class="bi bi-pencil"></i> ${_t('이름 변경')}</button>
+            <button type="button" onclick="deleteProject(${current.id})"><i class="bi bi-trash"></i> ${_t('프로젝트 삭제')}</button>
+        </div>` : '');
+    bar.style.display = currentTab === 'drawings' ? '' : 'none';
+}
+
+function selectProject(key) {
+    drawingsProject = key;
+    renderProjectBar();
+    loadDrawingsList();
+}
+
+async function projectRequest(payload) {
+    const res  = await fetch('/src/api/drawings/projects.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ..._headers() },
+        body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) { alert(data.error || _t('오류가 발생했습니다.')); return null; }
+    return data;
+}
+
+function createProject() {
+    showCopyModal('', async (name) => {
+        const data = await projectRequest({ action: 'create', name });
+        if (!data) return;
+        drawingsProject = String(data.id);
+        await loadProjects();
+        loadDrawingsList();
+    }, { title: _t('새 프로젝트'), desc: _t('도면을 묶어 둘 프로젝트 이름을 입력하세요.'), initialValue: '', confirmText: _t('만들기') });
+}
+
+function renameProject(id) {
+    const p = _projects.find(x => x.id === id);
+    if (!p) return;
+    showCopyModal(p.name, async (name) => {
+        if (!await projectRequest({ action: 'rename', id, name })) return;
+        await loadProjects();
+        loadDrawingsList();
+    }, { title: _t('프로젝트 이름 변경'), desc: _t('"%s" 프로젝트의 이름을 바꿉니다.', p.name), initialValue: p.name, confirmText: _t('변경') });
+}
+
+function deleteProject(id) {
+    const p = _projects.find(x => x.id === id);
+    if (!p) return;
+    showDeleteModal(_t('"%s" 프로젝트를 삭제합니다.\n안에 있던 도면은 지워지지 않고 프로젝트 없음으로 돌아갑니다.', p.name), async () => {
+        if (!await projectRequest({ action: 'delete', id })) return;
+        drawingsProject = '';
+        await loadProjects();
+        loadDrawingsList();
+    }, { title: _t('프로젝트를 삭제하시겠습니까?') });
+}
+
+async function updateProject(e, drawingId) {
+    e.stopPropagation();
+    const select = e.target;
+    try {
+        const res = await fetch('/src/api/drawings/set_project.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ..._headers() },
+            body: JSON.stringify({ drawing_id: drawingId, project_id: select.value ? parseInt(select.value, 10) : null }),
+        });
+        if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || _t('오류가 발생했습니다.')); return; }
+    } catch { return; }
+    await loadProjects();
+    if (drawingsProject) loadDrawingsList();
+}

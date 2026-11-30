@@ -61,6 +61,7 @@ $isWork       = (strpos($_SERVER['PHP_SELF'], '/portfolio/') !== false);
 $isBlog       = (strpos($_SERVER['PHP_SELF'], '/blog/') !== false);
 $isGuide      = (strpos($_SERVER['PHP_SELF'], '/guide/') !== false);
 $isCompany    = (strpos($_SERVER['PHP_SELF'], '/company/') !== false);
+$isNotice     = (strpos($_SERVER['PHP_SELF'], '/company/notice/') !== false);
 $isAdminPage  = (strpos($_SERVER['PHP_SELF'], '/src/admin/') !== false);
 
 // Studio 드롭다운: 메인페이지 카드와 동일한 제목/순서를 쓰도록 DB에서 가져온다
@@ -325,6 +326,8 @@ $navStudioIcons = [
                 <a class="pm-dw-link" href="<?= lang_href('/company/notice/') ?>"><i class="bi bi-megaphone"></i><span><?= htmlspecialchars(t('notice_title')) ?></span></a>
             </div>
         </div>
+
+        <a class="pm-dw-link-top <?= $isNotice ? 'active' : '' ?>" href="<?= lang_href('/company/notice/') ?>"><i class="bi bi-megaphone pm-dw-acc-icon"></i><?= htmlspecialchars(t('notice_title')) ?></a>
 
         <a class="pm-dw-link-top" href="<?= htmlspecialchars(lang_switch_url(is_en() ? 'ko' : 'en')) ?>"><i class="bi bi-translate pm-dw-acc-icon"></i><?= htmlspecialchars(t('nav_lang_switch')) ?></a>
 

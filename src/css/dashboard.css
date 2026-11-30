@@ -775,3 +775,18 @@ body {
 .field-label { flex: 1; font-size: 11px; color: var(--text); }
 .field-hint { display: block; font-size: 10px; color: var(--text); margin-top: 1px; }
 .field-input { flex: 0 0 90px; }
+
+.db-proj-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin: -12px 0 24px; }
+.db-proj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.db-proj-chip, .db-proj-add {
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
+    font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.db-proj-chip:hover, .db-proj-add:hover { border-color: var(--accent); color: var(--accent); }
+.db-proj-chip.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.db-proj-count { font-size: var(--fs-12); font-weight: 500; opacity: .7; }
+.db-proj-add { border-style: dashed; }
+.db-proj-actions { display: flex; gap: 6px; }
+.db-proj-actions button { border: none; background: none; font-size: var(--fs-12); color: var(--text); opacity: .7; cursor: pointer; padding: 4px 8px; }
+.db-proj-actions button:hover { opacity: 1; color: var(--accent); }
