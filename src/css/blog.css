@@ -278,14 +278,14 @@ body { background: var(--bg); }
 
 .bg-new-badge {
     display: inline-block;
-    margin-right: .4rem;
-    padding: 1px 6px;
-    border-radius: 3px;
+    margin-left: .4rem;
+    padding: 0 4px;
+    border-radius: 2px;
     background: var(--accent);
     color: #fff;
-    font-size: var(--fs-12);
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: .04em;
-    line-height: 1.4;
-    vertical-align: 1px;
+    letter-spacing: .02em;
+    line-height: 1.5;
+    vertical-align: 2px;
 }
