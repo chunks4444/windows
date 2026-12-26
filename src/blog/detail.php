@@ -409,9 +409,9 @@ $metaKeywords = trim($metaKeywords . ', ' . t('meta_brand_keywords'), ', ');
                 <?php foreach ($seriesEpisodes as $ep): ?>
                 <li class="<?= $ep['id'] === $post['id'] ? 'current' : '' ?>">
                     <?php if ($ep['id'] === $post['id']): ?>
-                    <span><?= htmlspecialchars(sprintf(t('bd_series_episode'), $ep['series_order'])) ?> <?= htmlspecialchars(db_field($ep, 'title')) ?></span>
+                    <span><?= $ep['series_order'] ? htmlspecialchars(sprintf(t('bd_series_episode'), $ep['series_order'])) . ' ' : '' ?><?= htmlspecialchars(db_field($ep, 'title')) ?></span>
                     <?php else: ?>
-                    <a href="<?= lang_href('/blog/' . rawurlencode($ep['slug'])) ?>"><?= htmlspecialchars(sprintf(t('bd_series_episode'), $ep['series_order'])) ?> <?= htmlspecialchars(db_field($ep, 'title')) ?></a>
+                    <a href="<?= lang_href('/blog/' . rawurlencode($ep['slug'])) ?>"><?= $ep['series_order'] ? htmlspecialchars(sprintf(t('bd_series_episode'), $ep['series_order'])) . ' ' : '' ?><?= htmlspecialchars(db_field($ep, 'title')) ?></a>
                     <?php endif; ?>
                 </li>
                 <?php endforeach; ?>

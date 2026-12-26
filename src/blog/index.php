@@ -218,7 +218,7 @@ try {
                             <p class="bg-ranked-cat">
                                 <?php if ($p['series_name']): ?><?= htmlspecialchars(db_field($p, 'series_name')) ?><?= $p['series_order'] ? ' · ' . htmlspecialchars(sprintf(t('home_blog_episode'), (int)$p['series_order'])) : '' ?> · <?php endif; ?><?= date('Y.m.d', strtotime($p['created_at'])) ?>
                             </p>
-                            <h3 class="bg-ranked-title"><?= htmlspecialchars(db_field($p, 'title')) ?></h3>
+                            <h3 class="bg-ranked-title"><?php if (strtotime($p['created_at']) >= time() - 14 * 86400): ?><span class="bg-new-badge">NEW</span><?php endif; ?><?= htmlspecialchars(db_field($p, 'title')) ?></h3>
                             <?php if ($p['summary']): ?>
                             <p class="bg-ranked-summary"><?= htmlspecialchars(db_field($p, 'summary')) ?></p>
                             <?php endif; ?>

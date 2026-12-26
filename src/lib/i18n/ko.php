@@ -20,6 +20,7 @@ return [
     'nav_guide_delivery'       => '배송',
     'nav_guide_faq'            => 'FAQ',
     'nav_blog'                 => '블로그',
+    'blog_new'                 => '새 글',
     'nav_company'              => '워크그룹 평목 소개',
     'nav_company_intro'        => '소개',
     'nav_company_studio'       => '스튜디오',

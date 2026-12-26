@@ -20,6 +20,7 @@ return [
     'nav_guide_delivery'       => 'Delivery',
     'nav_guide_faq'            => 'FAQ',
     'nav_blog'                 => 'Blog',
+    'blog_new'                 => 'New posts',
     'nav_company'              => 'About',
     'nav_company_intro'        => 'About Us',
     'nav_company_studio'       => 'Studio',

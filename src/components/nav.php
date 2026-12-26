@@ -70,6 +70,13 @@ try {
 } catch (Exception $e) {
     $navStudioCards = [];
 }
+try {
+    $navBlogNewStmt = db()->prepare('SELECT 1 FROM blog_posts WHERE is_active=1 AND created_at >= ? LIMIT 1');
+    $navBlogNewStmt->execute([date('Y-m-d H:i:s', time() - 14 * 86400)]);
+    $navBlogHasNew = (bool)$navBlogNewStmt->fetchColumn();
+} catch (Exception $e) {
+    $navBlogHasNew = false;
+}
 $navStudioDefaults = [
     ['engine_key' => 'classic',  'title' => 'Classic Lattice'],
     ['engine_key' => 'square',   'title' => 'Square Lattice'],
@@ -214,7 +221,7 @@ $navStudioIcons = [
                 </ul>
             </li>
             <li class="nav-item">
-                <a href="<?= lang_href('/blog/') ?>" class="nav-link <?= $isBlog ? 'active' : '' ?>"><?= htmlspecialchars(t('nav_blog')) ?></a>
+                <a href="<?= lang_href('/blog/') ?>" class="nav-link <?= $isBlog ? 'active' : '' ?>"><?= htmlspecialchars(t('nav_blog')) ?><?php if ($navBlogHasNew): ?><span class="pm-new-dot" role="img" aria-label="<?= htmlspecialchars(t('blog_new')) ?>"></span><?php endif; ?></a>
             </li>
             <li class="nav-item dropdown">
                 <a href="<?= lang_href('/company/') ?>" class="nav-link pm-nav-dropdown-toggle <?= $isCompany ? 'active' : '' ?>" data-bs-toggle="dropdown" aria-expanded="false"><?= htmlspecialchars(t('nav_company')) ?> <i class="bi bi-chevron-down pm-nav-caret"></i></a>
@@ -315,7 +322,7 @@ $navStudioIcons = [
             </div>
         </div>
 
-        <a class="pm-dw-link-top <?= $isBlog ? 'active' : '' ?>" href="<?= lang_href('/blog/') ?>"><i class="bi bi-journal-text pm-dw-acc-icon"></i><?= htmlspecialchars(t('nav_blog')) ?></a>
+        <a class="pm-dw-link-top <?= $isBlog ? 'active' : '' ?>" href="<?= lang_href('/blog/') ?>"><i class="bi bi-journal-text pm-dw-acc-icon"></i><?= htmlspecialchars(t('nav_blog')) ?><?php if ($navBlogHasNew): ?><span class="pm-new-dot" role="img" aria-label="<?= htmlspecialchars(t('blog_new')) ?>"></span><?php endif; ?></a>
 
         <div class="pm-dw-acc<?= $isCompany ? ' open' : '' ?>">
             <button class="pm-dw-acc-hd"><span><i class="bi bi-building pm-dw-acc-icon"></i><?= htmlspecialchars(t('nav_company')) ?></span><i class="bi bi-chevron-down"></i></button>

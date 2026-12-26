@@ -241,3 +241,12 @@ body.pm-generator:not(.pm-light) .nav-eng-ic { color: color-mix(in srgb, var(--e
     white-space: nowrap;
     font-size: 13px;
 }
+
+.pm-new-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: super;
+}

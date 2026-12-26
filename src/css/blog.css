@@ -275,3 +275,17 @@ body { background: var(--bg); }
 @media (max-width: 600px) {
     .bg-search-page { padding: 1.4rem 1rem 3rem; }
 }
+
+.bg-new-badge {
+    display: inline-block;
+    margin-right: .4rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: #fff;
+    font-size: var(--fs-12);
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.4;
+    vertical-align: 1px;
+}
