@@ -212,7 +212,7 @@ html[lang="en"] .bd-body {
 }
 .bd-body h2 { font-size: var(--fs-22); }
 .bd-body h3 { font-size: var(--fs-18); }
-.bd-article[data-post-id="67"] .bd-body h2 {
+:is(.bd-article[data-post-id="3"], .bd-article[data-post-id="8"], .bd-article[data-post-id="9"], .bd-article[data-post-id="10"], .bd-article[data-post-id="27"], .bd-article[data-post-id="28"], .bd-article[data-post-id="31"], .bd-article[data-post-id="32"], .bd-article[data-post-id="33"], .bd-article[data-post-id="34"], .bd-article[data-post-id="40"], .bd-article[data-post-id="42"], .bd-article[data-post-id="57"], .bd-article[data-post-id="59"], .bd-article[data-post-id="60"], .bd-article[data-post-id="66"], .bd-article[data-post-id="67"]) .bd-body h2 {
     font-size: inherit; letter-spacing: normal; margin: 0 0 .5em; line-height: inherit;
 }
 .bd-body ul, .bd-body ol {
