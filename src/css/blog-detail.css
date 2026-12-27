@@ -212,6 +212,9 @@ html[lang="en"] .bd-body {
 }
 .bd-body h2 { font-size: var(--fs-22); }
 .bd-body h3 { font-size: var(--fs-18); }
+.bd-article[data-post-id="67"] .bd-body h2 {
+    font-size: inherit; letter-spacing: normal; margin: 0 0 .5em; line-height: inherit;
+}
 .bd-body ul, .bd-body ol {
     margin: 0 0 1.4rem 1.4rem;
 }

@@ -321,7 +321,7 @@ $metaKeywords = trim($metaKeywords . ', ' . t('meta_brand_keywords'), ', ');
 <?php include __DIR__ . '/../components/nav.php'; ?>
 
 <div class="bd-page">
-    <article class="bd-article">
+    <article class="bd-article" data-post-id="<?= (int)$post['id'] ?>">
         <header class="bd-header">
             <a href="<?= lang_href('/blog/') ?>" class="bd-back"><i class="bi bi-arrow-left"></i> <?= htmlspecialchars(t('bd_back')) ?></a>
             <h1 class="bd-title"><?= htmlspecialchars(db_field($post, 'title')) ?></h1>
